@@ -34,23 +34,23 @@ def beranda():
     return {"pesan": "API KRS berjalan"}
 
 
-@app.get("/matkul")
+@app.get("/halo/{nama}")
+def halo(nama: str):
+    return {"pesan": f"Halo, {nama}"}
+
+
+@app.get("/matkul", response_model=list[MatkulOut])
 def daftar_matkul(sks: int | None = None, batas: int = 14):
     hasil = [m for m in DATA if sks is None or m["sks"] == sks]
     return hasil[:batas]
 
 
-@app.get("/matkul/{kode}")
+@app.get("/matkul/{kode}", response_model=MatkulOut)
 def detail_matkul(kode: str):
     for m in DATA:
         if m["kode"] == kode:
             return m
     raise HTTPException(status_code=404, detail="Mata kuliah tidak ditemukan")
-
-
-@app.get("/halo/{nama}")
-def halo(nama: str):
-    return {"pesan": f"Halo, {nama}"}
 
 
 @app.post("/matkul", response_model=MatkulOut, status_code=201)
@@ -74,4 +74,13 @@ def ubah_matkul(kode: str, m: MatkulIn):
             terbaru = {"id": item.get("id", i + 1), **m.model_dump()}
             DATA[i] = terbaru
             return terbaru
+    raise HTTPException(status_code=404, detail="Mata kuliah tidak ditemukan")
+
+
+@app.delete("/matkul/{kode}", status_code=204)
+def hapus_matkul(kode: str):
+    for i, item in enumerate(DATA):
+        if item["kode"] == kode:
+            DATA.pop(i)
+            return
     raise HTTPException(status_code=404, detail="Mata kuliah tidak ditemukan")
