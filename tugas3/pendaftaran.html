@@ -66,7 +66,7 @@
       <p>Semua kolom bertanda <strong>*</strong> wajib diisi.</p>
 
       <!-- method GET, data dikirim lewat query string ke detail.html -->
-      <form id="form-daftar" method="get" action="detail.html">
+      <form id="form-daftar">
 
         <fieldset>
           <legend>Data Diri</legend>
@@ -112,13 +112,13 @@
               <label>Sesi yang Diikuti *</label>
               <div class="pilihan">
                 <label for="sesi-pagi">
-                  <input type="radio" id="sesi-pagi" name="sesi" value="pagi" required> Pagi
+                  <input type="radio" id="sesi-pagi" name="sesi" value="1" required> Pagi
                 </label>
                 <label for="sesi-siang">
-                  <input type="radio" id="sesi-siang" name="sesi" value="siang"> Siang
+                  <input type="radio" id="sesi-siang" name="sesi" value="2"> Siang
                 </label>
                 <label for="sesi-sore">
-                  <input type="radio" id="sesi-sore" name="sesi" value="sore"> Sore
+                  <input type="radio" id="sesi-sore" name="sesi" value="3"> Sore
                 </label>
               </div>
             </div>
@@ -150,6 +150,7 @@
           <button type="submit" class="btn btn-utama">Daftar Sekarang</button>
           <button type="reset" class="btn btn-sekunder">Reset</button>
         </div>
+        <p id="pesan-status" style="margin-top: 10px; font-weight: 600;"></p>
       </form>
     </section>
 
@@ -158,6 +159,8 @@
   <footer>
     <p>Tugas Individu 3 - Pengembangan Aplikasi Web | Jova Pratama Nihanda - 124140019 - RA</p>
   </footer>
+  
+  <script src="app.js"></script>
 
 </body>
 </html>
